@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neon EV Tracing Animation</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #F5F1EA;
+      overflow: hidden;
+    }
+
+    svg {
+      width: 500px;
+      height: 250px;
+    }
+
+    .path {
+      fill: none;
+      stroke: url(#neonGradient);
+      stroke-width: 8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 1600;
+      stroke-dashoffset: 1600;
+      filter: drop-shadow(0 0 10px #C1E11B) drop-shadow(0 0 25px #D7FA1E);
+      animation: trace 6s ease-in-out infinite;
+    }
+
+    .glow {
+      fill: none;
+      stroke: url(#neonGradient);
+      stroke-width: 20;
+      opacity: 0.15;
+      filter: blur(20px);
+      animation: pulse 6s ease-in-out infinite;
+    }
+
+    @keyframes trace {
+      0% {
+        stroke-dashoffset: 1600;
+      }
+      40% {
+        stroke-dashoffset: 0; /* fully drawn */
+      }
+      60% {
+        stroke-dashoffset: 0; /* pause at full */
+      }
+      100% {
+        stroke-dashoffset: -1600; /* untrace in reverse */
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.1; }
+      50% { opacity: 0.25; }
+    }
+  </style>
+</head>
+<body>
+  <svg viewBox="0 0 600 300">
+    <defs>
+      <linearGradient id="neonGradient" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#C1E11B"/>
+        <stop offset="100%" stop-color="#D7FA1E"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Glow layer -->
+    <path class="glow" d="M50 60 L50 240 L180 240 M50 150 L150 150 M50 60 L180 60 M220 80 Q320 280 400 160 Q480 40 560 80" />
+    <!-- Main line -->
+    <path class="path" d="M50 60 L50 240 L180 240 M50 150 L150 150 M50 60 L180 60 M220 80 Q320 280 400 160 Q480 40 560 80" />
+  </svg>
+</body>
+</html>
